@@ -28,13 +28,21 @@ if (empty($disable_event_search)) {
 ?>
 
 <?php
+/*
+ * The category callout and table sit outside the view container, so they must only be
+ * printed on the initial page load. TEC's view navigation (Next/Previous, filters) fetches
+ * this template over REST and replaces the container with the whole response. If the callout
+ * is in that response it gets duplicated, and because it becomes the first node of the new
+ * container collection, TEC's breakpoint setup measures the wrong element and drops the
+ * tribe-common--breakpoint-* classes (the view falls back to its mobile layout). ASD-1004.
+ */
+$is_view_request = (defined('REST_REQUEST') && REST_REQUEST) || wp_doing_ajax();
+
 $term = get_queried_object();
 
-$program_details = get_field('program_details', $term);
-$table = get_field('event_table', $term);
-$table_title = get_field('table_title', $term);
-
-$description = term_description(get_queried_object_id(), 'tribe_events_cat');
+$program_details = $is_view_request ? '' : get_field('program_details', $term);
+$table = $is_view_request ? '' : get_field('event_table', $term);
+$table_title = $is_view_request ? '' : get_field('table_title', $term);
 ?>
 
 <?php if (!empty($program_details)) : ?>
