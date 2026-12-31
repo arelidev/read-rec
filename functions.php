@@ -74,6 +74,9 @@ require_once( get_template_directory() . '/functions/woocommerce.php' );
 // Tribe Event helpers
 require_once( get_template_directory() . '/functions/tribe-events.php' );
 
+// Custom program order for program categories
+require_once( get_template_directory() . '/functions/program-order.php' );
+
 // Event quick edit
 require_once( get_template_directory() . '/functions/quick-edit.php' );
 
