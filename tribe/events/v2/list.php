@@ -120,10 +120,14 @@ $table_title = $is_view_request ? '' : get_field('table_title', $term);
 
             <div class="tribe-events-calendar-list">
 
+                <?php $show_months = $is_past || read_rec_programs_in_month_order($events); ?>
+
                 <?php foreach ($events as $event) : ?>
                     <?php $this->setup_postdata($event); ?>
 
-                    <?php $this->template('list/month-separator', ['event' => $event]); ?>
+                    <?php if ($show_months) : ?>
+                        <?php $this->template('list/month-separator', ['event' => $event]); ?>
+                    <?php endif; ?>
 
                     <?php $this->template('list/event', ['event' => $event]); ?>
 
